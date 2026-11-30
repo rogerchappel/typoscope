@@ -43,6 +43,14 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+const repositoryOnlyFiles = ["test/cli.test.js", "test/lockfile-check.test.js"];
+const leakedTests = repositoryOnlyFiles.filter((file) => files.has(file));
+if (leakedTests.length > 0) {
+  console.error("Package smoke failed; repository-only test file(s) were packed:");
+  for (const file of leakedTests) console.error(`- ${file}`);
+  process.exit(1);
+}
+
 const tmp = mkdtempSync(join(tmpdir(), "typoscope-package-smoke-"));
 try {
   execFileSync("npm", ["init", "-y"], { cwd: tmp, stdio: "ignore" });
