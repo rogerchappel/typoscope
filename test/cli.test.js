@@ -80,6 +80,20 @@ describe("typoscope CLI scaffold", () => {
     });
   });
 
+  it("rejects malformed dependency sections with a concise input error", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "typoscope-invalid-section-"));
+    for (const [section, value] of [["dependencies", null], ["devDependencies", "react"], ["optionalDependencies", []], ["peerDependencies", 42]]) {
+      const manifestPath = path.join(dir, "package.json");
+      await writeFile(manifestPath, JSON.stringify({ [section]: value }));
+      await assert.rejects(runCli(["audit", manifestPath]), (error) => {
+        assert.equal(error.code, 2);
+        assert.equal(error.stdout, "");
+        assert.equal(error.stderr, `typoscope: Invalid package.json: ${section} must be a JSON object.\n`);
+        return true;
+      });
+    }
+  });
+
   it("passes a package manifest without suspicious dependencies or lifecycle scripts", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "typoscope-clean-"));
     const manifestPath = path.join(dir, "package.json");
