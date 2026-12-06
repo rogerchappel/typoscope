@@ -23,3 +23,10 @@
 - No lockfile audit is planned: [`docs/PRD.md`](PRD.md) explicitly limits the
   audit input to `package.json`. Repository lockfiles remain dependency
   management artifacts, not Typoscope audit inputs.
+
+### Allowlist workflow design
+
+See [Allowlist design](allowlist-design.md) for the proposed JSON format,
+matching and finding precedence, CLI behavior, edge cases, and initial test
+matrix for `--allowlist`. Implementation remains gated on maintainer decisions
+listed in that design; update the proposal before adding the CLI option.
