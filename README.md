@@ -51,8 +51,13 @@ The local dependency-name heuristic compares unscoped package names with a
 small, fixed built-in catalogue of ten names: `axios`, `chalk`, `commander`,
 `eslint`, `express`, `lodash`, `next`, `react`, `typescript`, and `vite`. This
 is a bounded starter set, not a comprehensive or continuously updated npm
-catalogue; names outside it are not covered by lookalike detection. Scanning
-stays offline and deterministic: no registry lookup or catalogue refresh occurs.
+catalogue; names outside it are not covered by lookalike detection. The source of truth is
+[`popularPackages` in `src/index.js`](src/index.js); both manifest and lockfile
+audits use this same built-in list. If a commonly used package is missing or a
+listed name needs correction, open an issue describing the proposed catalogue
+change (or submit a pull request updating that list and its tests). Review the
+change locally before relying on it. Scanning stays offline and deterministic:
+there is no registry lookup or automatic catalogue refresh.
 The heuristic flags one insertion, deletion, substitution, or adjacent-character
 transposition, while exact catalogue matches remain clean. Scoped names stay
 within their own namespace and are not compared with this unscoped catalogue.
