@@ -12,7 +12,8 @@ try {
     if (!bin) return {};
     return Object.fromEntries(Object.entries(bin).map(([name, path]) => [name, path.replace(/^\.\//, '')]));
   };
-  if (JSON.stringify(normalizeBin(rootPackage.bin)) !== JSON.stringify(normalizeBin(packageJson.bin))) {
+  const stableBin = (bin) => Object.fromEntries(Object.entries(bin).sort(([left], [right]) => left.localeCompare(right)));
+  if (JSON.stringify(stableBin(normalizeBin(rootPackage.bin))) !== JSON.stringify(stableBin(normalizeBin(packageJson.bin)))) {
     throw new Error('root bin does not match package.json');
   }
   for (const section of ['dependencies', 'optionalDependencies', 'devDependencies', 'peerDependencies']) {
