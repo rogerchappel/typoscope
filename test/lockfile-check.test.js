@@ -104,6 +104,21 @@ test('accepts matching root bin metadata and rejects omitted or changed metadata
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('accepts equivalent root bin mappings with different key insertion order', () => {
+  const dir = fixture();
+  try {
+    const packagePath = join(dir, 'package.json');
+    const lockPath = join(dir, 'package-lock.json');
+    const pkg = JSON.parse(readFileSync(packagePath));
+    const lock = JSON.parse(readFileSync(lockPath));
+    pkg.bin = { zeta: './src/zeta.js', alpha: './src/alpha.js' };
+    lock.packages[''].bin = { alpha: 'src/alpha.js', zeta: 'src/zeta.js' };
+    writeFileSync(packagePath, JSON.stringify(pkg));
+    writeFileSync(lockPath, JSON.stringify(lock));
+    assert.equal(check(dir).status, 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('rejects malformed package entries', () => {
   const dir = fixture();
   try {
