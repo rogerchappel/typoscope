@@ -131,3 +131,8 @@ test('rejects malformed package entries', () => {
     assert.match(result.stderr, /missing package version/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('release:check runs lockfile validation', () => {
+  const manifest = JSON.parse(packageJson);
+  assert.match(manifest.scripts['release:check'], /npm run lockfile:check/);
+});
