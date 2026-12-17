@@ -36,6 +36,11 @@ jobs:
           required_files=(
             README.md
             LICENSE
+            AGENTS.md
+            CONTRIBUTING.md
+            SECURITY.md
+            .github/pull_request_template.md
+            scripts/validate.sh
           )
 
           for file in "${required_files[@]}"; do
