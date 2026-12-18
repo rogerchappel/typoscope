@@ -30,6 +30,19 @@ describe("typoscope CLI scaffold", () => {
     ]);
   });
 
+  it("rejects pnpm YAML lockfiles before reading them or making network requests", async () => {
+    for (const suffix of ["yaml", "yml"]) {
+      const lockPath = path.join(tmpdir(), `typoscope-missing-pnpm-lock.${suffix}`);
+      await assert.rejects(runCli(["audit-lockfile", lockPath, "--json"]), (error) => {
+        assert.equal(error.code, 2);
+        assert.equal(error.stdout, "");
+        assert.equal(error.stderr, "typoscope: pnpm YAML lockfiles are not yet supported; use package-lock.json.\n");
+        assert.doesNotMatch(error.stderr, /ENOENT|SyntaxError|\n\s+at /);
+        return true;
+      });
+    }
+  });
+
   it("supports lockfile audit JSON output", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "typoscope-lockfile-"));
     const lockPath = path.join(dir, "package-lock.json");
