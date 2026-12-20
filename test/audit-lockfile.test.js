@@ -16,6 +16,15 @@ test('audits direct lockfile dependencies for lookalikes and deprecated metadata
   ]);
 });
 
+test('rejects malformed direct package metadata instead of reporting a clean audit', () => {
+  for (const metadata of [null, [], 'invalid']) {
+    assert.throws(
+      () => auditLockfile({ packages: { 'node_modules/axois': metadata } }),
+      /package metadata for node_modules/,
+    );
+  }
+});
+
 test('ignores nested node_modules entries', () => {
   const result = auditLockfile({ packages: {
     'node_modules/parent/node_modules/axois': { version: '1.0.0', deprecated: true },

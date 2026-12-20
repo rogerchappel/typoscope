@@ -264,7 +264,9 @@ export function auditLockfile(lockfile, filePath = "package-lock.json") {
   if (packages !== undefined && !isPlainObject(packages)) throw new Error("Invalid lockfile: packages must be a JSON object.");
   for (const [location, metadata] of Object.entries(packages ?? {})) {
     if (!location || location === "" || !location.startsWith("node_modules/")) continue;
-    if (!isPlainObject(metadata)) continue;
+    if (!isPlainObject(metadata)) {
+      throw new Error(`Invalid lockfile: package metadata for ${location} must be a JSON object.`);
+    }
     const name = location.slice("node_modules/".length);
     if (name.includes("/node_modules/")) continue;
     if (name.startsWith("@")) continue;
