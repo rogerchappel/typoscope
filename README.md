@@ -121,7 +121,6 @@ for the fixture behavior and expected report.
 ```sh
 npm run build
 npm test
-npm run package:name-check
 npm run smoke
 npm run package:smoke
 npm run release:check
@@ -153,7 +152,7 @@ See [SECURITY.md](SECURITY.md). Do not include secrets, private tokens, propriet
 
 MIT
 
-Use `npm run package:smoke` or `npm pack --dry-run` to confirm the published tarball includes the support docs and runnable package contents.
+Use `npm run package:smoke` or `npm pack --dry-run` to confirm the published tarball includes the support docs and runnable package contents. Repository maintenance scripts such as `lockfile:check`, `tasks:status-check`, `package:name-check`, and `package:smoke` are intentionally excluded from the published tarball; run them from a source checkout only.
 
 ### Scheduled dependency drift check
 

@@ -43,7 +43,14 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-const repositoryOnlyFiles = ["test/cli.test.js", "test/lockfile-check.test.js"];
+const repositoryOnlyFiles = [
+  "test/cli.test.js",
+  "test/lockfile-check.test.js",
+  "scripts/check-lockfile.mjs",
+  "scripts/check-task-status.mjs",
+  "scripts/check-package-name.mjs",
+  "scripts/package-smoke.mjs",
+];
 const leakedTests = repositoryOnlyFiles.filter((file) => files.has(file));
 if (leakedTests.length > 0) {
   console.error("Package smoke failed; repository-only test file(s) were packed:");
